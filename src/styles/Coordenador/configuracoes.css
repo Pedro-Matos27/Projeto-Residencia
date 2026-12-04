@@ -1,36 +1,74 @@
+@import "../variaveisMarca.css";
+
+
+/* ===== ESTRUTURA PRINCIPAL ===== */
 
 .configuracoes-main {
   min-width: 0;
   background: #f4f6fb;
 }
 
+/* ===== BARRA SUPERIOR ===== */
+
 .configuracoes-topbar {
-  justify-content: flex-end;
+  justify-content: space-between;
   gap: 22px;
   background: #fff;
   border-bottom: 1px solid #e2e7f0;
+}
+
+.config-topbar-title {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.config-topbar-title h1 {
+  margin: 0;
+  color: #172238;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+}
+
+.config-topbar-title p {
+  margin: 4px 0 0;
+  color: #71809a;
+  font-size: 12px;
+}
+
+.config-topbar-acoes {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-shrink: 0;
 }
 
 .config-ajuda {
   display: flex;
   align-items: center;
   color: #71809a;
+  cursor: pointer;
 }
 
 .configuracoes-avatar {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #315cff;
+  background: var(--marca-verde);
   color: #fff;
   font-size: 13px;
   font-weight: 600;
 }
 
+/* ===== CONTEÚDO DA TELA ===== */
+
 .config-content {
   padding: 28px 30px 30px;
 }
 
+/* Mantido para compatibilidade, caso seja utilizado em outra parte. */
 .config-page-title {
   margin-bottom: 22px;
 }
@@ -48,6 +86,8 @@
   font-size: 14px;
 }
 
+/* ===== LAYOUT ===== */
+
 .config-layout {
   display: grid;
   grid-template-columns: 260px minmax(0, 1fr);
@@ -63,6 +103,8 @@
   border-radius: 12px;
   box-shadow: 0 5px 18px rgb(27 42 71 / 5%);
 }
+
+/* ===== MENU LATERAL ===== */
 
 .config-menu {
   display: flex;
@@ -107,17 +149,17 @@
 }
 
 .config-menu-item:hover {
-  background: #f5f7ff;
+  background: var(--marca-verde-fundo);
 }
 
 .config-menu-item.ativo {
-  background: #edf1ff;
-  color: #315cff;
+  background: var(--marca-verde-claro);
+  color: var(--marca-verde);
   font-weight: 600;
 }
 
 .config-menu-item.ativo svg {
-  color: #315cff;
+  color: var(--marca-verde);
 }
 
 .config-versao {
@@ -127,6 +169,8 @@
   color: #71809a;
   font-size: 11px;
 }
+
+/* ===== PAINEL PRINCIPAL ===== */
 
 .config-painel {
   display: flex;
@@ -151,6 +195,8 @@
   font-size: 13px;
 }
 
+/* ===== FORMULÁRIO DE PERFIL ===== */
+
 .config-form-conteudo {
   padding: 24px 28px;
   flex: 1;
@@ -172,7 +218,7 @@
   height: 78px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: #315cff;
+  background: var(--marca-verde);
   color: #fff;
   font-size: 24px;
   font-weight: 600;
@@ -246,9 +292,11 @@
 
 .config-campos input:focus,
 .config-campo-unico input:focus {
-  border-color: #315cff;
-  box-shadow: 0 0 0 3px rgb(49 92 255 / 9%);
+  border-color: var(--marca-verde);
+  box-shadow: 0 0 0 3px rgb(var(--marca-verde-rgb) / 9%);
 }
+
+/* ===== DEMAIS OPÇÕES ===== */
 
 .config-opcoes {
   flex: 1;
@@ -277,6 +325,8 @@
   line-height: 1.6;
 }
 
+/* ===== PREFERÊNCIAS DE NOTIFICAÇÕES ===== */
+
 .config-toggle {
   display: flex;
   align-items: center;
@@ -291,9 +341,11 @@
 .config-toggle input {
   width: 17px;
   height: 17px;
-  accent-color: #315cff;
+  accent-color: var(--marca-verde);
   cursor: pointer;
 }
+
+/* ===== APARÊNCIA ===== */
 
 .config-temas {
   display: flex;
@@ -312,15 +364,19 @@
 }
 
 .config-tema.selecionado {
-  border-color: #315cff;
-  background: #edf1ff;
-  color: #315cff;
+  border-color: var(--marca-verde);
+  background: var(--marca-verde-claro);
+  color: var(--marca-verde);
 }
+
+/* ===== DADOS INSTITUCIONAIS ===== */
 
 .config-campo-unico {
   max-width: 520px;
   margin-top: 24px;
 }
+
+/* ===== RODAPÉ E SALVAMENTO ===== */
 
 .config-painel-rodape {
   display: flex;
@@ -349,7 +405,7 @@
   padding: 0 18px;
   border: 0;
   border-radius: 8px;
-  background: #315cff;
+  background: var(--marca-verde);
   color: #fff;
   font: inherit;
   font-size: 12px;
@@ -358,8 +414,10 @@
 }
 
 .config-salvar:hover {
-  background: #244be0;
+  background: var(--marca-verde);
 }
+
+/* ===== RESPONSIVIDADE INTERMEDIÁRIA ===== */
 
 @media (max-width: 1000px) {
   .config-layout {
@@ -379,7 +437,43 @@
   }
 }
 
+/* ===== RESPONSIVIDADE MOBILE ===== */
+
 @media (max-width: 720px) {
+  .config-topbar-title h1 {
+    font-size: 16px;
+  }
+
+  .config-topbar-title p {
+    max-width: 180px;
+    font-size: 10px;
+  }
+
+  .config-topbar-acoes {
+    gap: 8px;
+  }
+
+  .config-topbar-acoes .config-ajuda {
+    display: none;
+  }
+
+  .config-topbar-acoes .tp-user {
+    gap: 6px;
+  }
+
+  .config-topbar-acoes .tp-user > div {
+    display: none;
+  }
+
+  .configuracoes-topbar {
+    gap: 10px;
+    padding: 0 16px;
+  }
+
+  .config-content {
+    padding: 20px 14px;
+  }
+
   .config-layout {
     grid-template-columns: 1fr;
   }
@@ -405,5 +499,15 @@
 
   .config-salvar {
     width: 100%;
+  }
+}
+
+@media (max-width: 400px) {
+  .config-menu nav {
+    grid-template-columns: 1fr;
+  }
+
+  .config-topbar-title p {
+    max-width: 145px;
   }
 }
